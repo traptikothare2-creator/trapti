@@ -24,6 +24,17 @@ npx vercel env pull .env.local
 npm run dev
 ```
 
+## Admin site settings
+
+After signing in, open **Admin → Site settings** to change the website title, tagline,
+description, author/publisher name, accent color, Google Search Console verification,
+Bing Webmaster verification, and Google Analytics 4 Measurement ID. These settings are
+stored in Vercel Blob and can be changed without editing environment variables.
+
+For Google Search Console, paste only the verification tag's `content` value. After saving,
+add your sitemap in Search Console: `https://your-domain.com/sitemap.xml`. Search Console
+verification and indexing are not instant; Google decides when pages are crawled and ranked.
+
 ## SEO features
 
 **Per post (Admin → New post → "Search and sharing")**

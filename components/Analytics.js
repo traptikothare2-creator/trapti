@@ -1,8 +1,7 @@
 import Script from 'next/script';
 
-// Optional Google Analytics 4. Set NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX to turn on.
-export default function Analytics() {
-  const id = process.env.NEXT_PUBLIC_GA_ID;
+export default function Analytics({ measurementId }) {
+  const id = measurementId || process.env.NEXT_PUBLIC_GA_ID;
   if (!id || !/^G-[A-Z0-9]+$/.test(id)) return null;
   return (
     <>

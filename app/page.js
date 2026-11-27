@@ -6,17 +6,21 @@ import Pagination from '@/components/Pagination';
 import { getAllPosts } from '@/lib/posts';
 import { formatDate, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from '@/lib/config';
 import { blogLd, ogImage, pageMeta, pageNum, paginate, tagPath, topTags } from '@/lib/seo';
+import { getSiteSettings } from '@/lib/site-settings';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ searchParams }) {
+  const settings = await getSiteSettings();
+  const siteName = settings.siteName || SITE_NAME;
+  const description = settings.description || SITE_DESCRIPTION;
   const page = pageNum(searchParams);
   return pageMeta({
-    title: page > 1 ? `Page ${page}` : SITE_NAME,
+    title: page > 1 ? `Page ${page}` : siteName,
     absolute: page === 1,
-    description: SITE_DESCRIPTION,
+    description,
     path: page > 1 ? `/?page=${page}` : '/',
-    image: ogImage(SITE_NAME),
+    image: ogImage(siteName),
   });
 }
 
@@ -29,7 +33,7 @@ export default async function Home({ searchParams }) {
   if (!all.length) {
     return (
       <section className="empty">
-        <h1>{SITE_NAME}</h1>
+        <h1>{siteName}</h1>
         <p>No posts yet. Sign in to the <Link href="/admin">admin</Link> to write the first one.</p>
       </section>
     );
@@ -41,7 +45,7 @@ export default async function Home({ searchParams }) {
 
   return (
     <>
-      <h1 className="sr-only">{SITE_NAME}: {SITE_TAGLINE}</h1>
+      <h1 className="sr-only">{siteName}: {tagline}</h1>
       <JsonLd data={blogLd(items)} />
 
       {featured && (
